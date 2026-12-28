@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#153d30"><title>SOHRA</title>
+<style>
+:root{--green:#153d30;--mint:#e8f2ec;--ink:#17231c;--muted:#64736a;--line:#dce5df}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f5;color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:26px 20px 24px;border-radius:0 0 24px 24px}
+.brand{font-size:32px;font-weight:850;letter-spacing:2px}.sub{opacity:.82;font-size:12px;letter-spacing:1.4px;margin-top:3px}
+main{max-width:620px;margin:auto;padding:18px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;margin:0 0 14px;box-shadow:0 3px 12px #10251a0a}
+h2{font-size:17px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.45}
+button,.filelabel{display:block;width:100%;border:0;border-radius:13px;padding:15px 16px;font-size:16px;font-weight:750;background:var(--green);color:white;text-align:center;cursor:pointer}
+input[type=file]{display:none}.secondary{background:#e8f2ec;color:var(--green);margin-top:9px}
+#preview{width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin-top:12px;display:none;background:#f0f2f0}
+#status{font-size:13px;color:var(--muted);margin-top:10px;white-space:pre-wrap}
+.result{background:var(--mint);border:1px solid #b9d8c4;border-radius:16px;padding:18px;text-align:center}
+.result small{display:block;color:#456653;font-weight:700;letter-spacing:1px}.result strong{display:block;font-size:27px;color:var(--green);margin:7px 0}
+.hidden{display:none}.warn{background:#fff6e7;border:1px solid #f0d8a8;padding:12px;border-radius:12px;color:#654a17;font-size:13px;line-height:1.45}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 20px 28px}
+</style>
+</head>
+<body>
+<header><div class="brand">SOHRA</div><div class="sub">GOURMET DUMP DATE ASSISTANT</div></header>
+<main>
+  <section class="card">
+    <h2>Scan product label</h2>
+    <p class="muted">Take a clear photo showing the product name, shelf-life information and expiry / best-before date.</p>
+    <label class="filelabel" for="photo">📷 Scan with camera</label>
+    <input id="photo" type="file" accept="image/*" capture="environment">
+    <label class="filelabel secondary" for="gallery">Choose photo from gallery</label>
+    <input id="gallery" type="file" accept="image/*">
+    <img id="preview" alt="Product label preview">
+    <div id="status" aria-live="polite">No label scanned yet.</div>
+  </section>
+
+  <section id="resultCard" class="card hidden">
+    <div class="result">
+      <small>CALCULATED DUMP DATE</small>
+      <strong id="dumpDate">—</strong>
+      <span id="ruleText" class="muted"></span>
+    </div>
+    <p id="confidence" class="muted"></p>
+    <div id="review" class="warn hidden"></div>
+  </section>
+
+  <section class="card">
+    <h2>Important</h2>
+    <div class="warn">SOHRA is a helper, not an authorization to discard stock. OCR can misread labels. Verify the printed expiry date and the matching current store SOP before acting. If the app cannot confidently identify the required information, it will not invent a dump date.</div>
+  </section>
+</main>
+<footer>SOHRA • No advertising SDKs or ad placements are included.</footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="app.js"></script>
+</body></html>
